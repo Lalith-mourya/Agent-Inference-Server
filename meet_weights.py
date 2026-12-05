@@ -14,3 +14,4 @@ with torch.no_grad():
 print("ids:", ids, ids.shape)
 print("logits:", out.logits.shape)
 torch.save({"ids": ids, "logits": out.logits, "hidden": out.hidden_states}, "ref_outputs.pt")
+
