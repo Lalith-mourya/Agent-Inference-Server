@@ -39,7 +39,7 @@ def top_p_generate(model,ids,n_new,temperature,top_p):
             cum = torch.cumsum(sorted_probs, dim=-1)                       # ★ running total
             remove_sorted = (cum - sorted_probs) > top_p                   # ★ earlier words already > p?
             remove = remove_sorted.scatter(-1, sorted_idx, remove_sorted)  # back to real IDs
-            prob = prob.masked_fill(remove, 0.0)                           # ★ zero the cut words
+            prob = prob.masked_fill(remove, 0.0)                           #   zero the cut words
             next_id = torch.multinomial(prob, num_samples=1)
             ids = torch.cat([ids, next_id], dim=1)
     return ids
